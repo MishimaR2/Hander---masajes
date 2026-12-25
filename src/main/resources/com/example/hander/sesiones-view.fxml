@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="580" prefWidth="950" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hander.controller.SesionesController">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10" left="15" right="15" top="15" />
+            </padding>
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Händer — Gestión de Sesiones de Masaje" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="txtBuscar" prefWidth="300" promptText="Buscar por código, nombre o RUT..." />
+                <Label text="Tipo:" />
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="220" />
+                <Button onAction="#onNuevaSesion" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Nueva Sesión" />
+                <Button onAction="#onGestionarClientes" style="-fx-background-color: #4b5563; -fx-text-fill: white;" text="Clientes" />
+                <Button onAction="#onEditarSesion" text="Editar" />
+                <Button onAction="#onVerComprobante" text="Ver Comprobante" />
+                <Button onAction="#onEliminarSesion" style="-fx-background-color: #dc2626; -fx-text-fill: white;" text="Eliminar" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaSesiones">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="95" text="Código" />
+                <TableColumn fx:id="colFechaHora" prefWidth="130" text="Fecha / Hora" />
+                <TableColumn fx:id="colCliente" prefWidth="160" text="Cliente" />
+                <TableColumn fx:id="colTipo" prefWidth="180" text="Tipo de Masaje" />
+                <TableColumn fx:id="colZonaDuracion" prefWidth="190" text="Zona / Duración" />
+                <TableColumn fx:id="colEstado" prefWidth="100" text="Estado" />
+                <TableColumn fx:id="colTotal" prefWidth="90" text="Total" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets bottom="10" left="15" right="15" top="8" />
+            </padding>
+            <Label fx:id="lblMensaje" style="-fx-font-weight: bold;" text="Mostrando 0 sesiones | Total: $0" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

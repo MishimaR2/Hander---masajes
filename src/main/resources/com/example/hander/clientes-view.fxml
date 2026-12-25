@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="660" prefWidth="820" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hander.controller.ClientesController">
+
+    <top>
+        <ScrollPane fitToWidth="true" prefHeight="390">
+            <content>
+                <VBox spacing="12">
+                    <padding>
+                        <Insets bottom="10" left="15" right="15" top="15" />
+                    </padding>
+
+                    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Gestión de Clientes — Händer" />
+
+                    <TitledPane collapsible="false" text="Datos Básicos">
+                        <GridPane hgap="12" vgap="8">
+                            <padding>
+                                <Insets bottom="8" left="10" right="10" top="8" />
+                            </padding>
+
+                            <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtRut" prefWidth="200" promptText="12.345.678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Nombre:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtNombre" prefWidth="260" promptText="Nombre completo" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                            <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtTelefono" prefWidth="200" promptText="+569..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Correo:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtCorreo" prefWidth="260" promptText="correo@ejemplo.cl" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                            <Label text="Ocupación:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtOcupacion" prefWidth="200" promptText="Ej: Oficinista, deportista..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Hijos:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtHijos" prefWidth="260" promptText="Ej: No / 2" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </TitledPane>
+
+                    <TitledPane collapsible="false" text="Antecedentes Médicos">
+                        <GridPane hgap="12" vgap="8">
+                            <padding>
+                                <Insets bottom="8" left="10" right="10" top="8" />
+                            </padding>
+
+                            <Label text="Enfermedades:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextArea fx:id="txtEnfermedades" prefRowCount="2" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label text="Lesiones:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <TextArea fx:id="txtLesiones" prefRowCount="2" prefWidth="250" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                            <Label text="Alergias:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextArea fx:id="txtAlergias" prefRowCount="2" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Cirugías:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <TextArea fx:id="txtCirugias" prefRowCount="2" prefWidth="250" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                            <Label text="Implantes:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextArea fx:id="txtImplantes" prefRowCount="2" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Fármacos:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                            <TextArea fx:id="txtFarmacos" prefRowCount="2" prefWidth="250" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                            <CheckBox fx:id="chkLentesContacto" text="Usa lentes de contacto" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+                    </TitledPane>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button fx:id="btnGuardar" text="Guardar Cliente" onAction="#onAgregar"
+                                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button text="Nuevo / Limpiar" onAction="#onLimpiar"/>
+                            <Button text="Eliminar Seleccionado" onAction="#onEliminar"
+                                    style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                            <Label fx:id="lblMensaje" style="-fx-text-fill: #dc2626;"/>
+                        </HBox>
+                        <TextField fx:id="txtBuscarCliente" promptText="Buscar cliente por nombre o RUT..."/>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaClientes" prefHeight="232.0" prefWidth="820.0">
+            <columns>
+                <TableColumn fx:id="colRut" prefWidth="110" text="RUT" />
+                <TableColumn fx:id="colNombre" prefWidth="180" text="Nombre" />
+                <TableColumn fx:id="colTelefono" prefWidth="115" text="Teléfono" />
+                <TableColumn fx:id="colCorreo" prefWidth="170" text="Correo" />
+                <TableColumn fx:id="colOcupacion" prefWidth="140" text="Ocupación" />
+                <TableColumn fx:id="colLentes" prefWidth="70" text="Lentes" />
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>

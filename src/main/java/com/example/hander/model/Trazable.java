@@ -1,4 +1,4 @@
-package com.example.enviosrapidin.model;
+package com.example.hander.model;
 
 public interface Trazable {
     String generarResumenEtiqueta();

@@ -1,4 +1,4 @@
-package com.example.enviosrapidin.Dao;
+package com.example.hander.Dao;
 
 public class PersistenciaException extends Exception {
 

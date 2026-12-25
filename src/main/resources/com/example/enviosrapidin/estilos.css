@@ -1,0 +1,168 @@
+/* Fondo general gris hielo muy suave */
+.root-pane {
+    -fx-background-color: #eef2f6;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Cabecera azul corporativo intenso (estilo courier) */
+.header-box {
+    -fx-background-color: #002b7a;
+    -fx-border-color: #ff6b00;
+    -fx-border-width: 0 0 3px 0;
+}
+
+.titulo-principal {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+/* Título dentro del formulario secundario (donde el fondo es claro) */
+VBox.root-pane > .titulo-principal {
+    -fx-text-fill: #002b7a;
+}
+
+.header-box .etiqueta-campo {
+    -fx-text-fill: #dbeafe;
+    -fx-font-weight: bold;
+}
+
+.etiqueta-campo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #002b7a;
+}
+
+/* Tarjetas blancas con borde sutil azulado */
+.panel-seccion {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 12;
+}
+
+/* Campos de texto y desplegables */
+.campo-texto, .combo-campo {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #94a3b8;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 6 10 6 10;
+}
+
+.campo-texto:focused, .combo-campo:focused {
+    -fx-border-color: #0044cc;
+    -fx-border-width: 1.5px;
+}
+
+/* Botón Principal: Naranjo despacho */
+.btn-primario {
+    -fx-background-color: #ff6b00;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #e05a00;
+}
+
+/* Botón Editar: Azul eléctrico corporativo */
+.btn-editar {
+    -fx-background-color: #0044cc;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-editar:hover {
+    -fx-background-color: #003399;
+}
+
+/* Botón Eliminar: Rojo alerta */
+.btn-peligro {
+    -fx-background-color: #d92d20;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #b42318;
+}
+
+/* Botones Secundarios: Gris azulado limpio */
+.btn-secundario {
+    -fx-background-color: #dce4f0;
+    -fx-text-fill: #002b7a;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #c5d3e8;
+}
+
+/* Personalización completa de la Tabla (RF2) */
+.table-view {
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header-background,
+.table-view .column-header-background .filler,
+.table-view .column-header,
+.table-view .nested-column-header {
+    -fx-background-color: #002b7a;
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header {
+    -fx-border-color: #0044cc;
+    -fx-border-width: 0 1px 0 0;
+    -fx-padding: 6px 0 6px 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #002b7a;
+    -fx-font-weight: bold;
+}
+
+.barra-estado {
+    -fx-text-fill: #334155;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.footer-box {
+    -fx-background-color: #e2e8f0;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1px 0 0 0;
+}
+
